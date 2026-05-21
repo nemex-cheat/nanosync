@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CineSync - Raw Video Odası</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Nickname Modal -->
+    <div class="modal-overlay" id="rawNicknameModal">
+        <div class="modal">
+            <h2>📁 Raw Video Oda</h2>
+            <p>GitHub raw videolarını izle ve paylaş</p>
+            <input type="text" class="input" id="rawNicknameInput" placeholder="Takma adın" maxlength="15" autocomplete="off">
+            <button class="btn btn-primary" onclick="setRawNickname()">Başla 🚀</button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="header-logo"><span>🎬</span>CineSync</a>
+        <div class="header-actions">
+            <span class="btn btn-sm" id="rawUserBadge" style="background:#e50914;color:#fff;border:none;">Misafir</span>
+        </div>
+    </header>
+
+    <!-- Room Bar -->
+    <div class="room-bar">
+        <div class="room-info">
+            <div class="room-code" id="rawRoomCode" onclick="copyRawRoomCode()">RAW: ...</div>
+            <div class="online-badge">
+                <div class="online-dot"></div>
+                <span id="rawUserCount">1 kişi</span>
+            </div>
+        </div>
+        <div class="room-actions">
+            <button class="btn btn-sm" style="background:linear-gradient(135deg,#8e44ad,#9b59b6);color:#fff;border:none;" onclick="document.getElementById('rawCheatMenu').classList.toggle('show')">🎁</button>
+            <div class="cheat-menu" id="rawCheatMenu" style="right:140px;">
+                <div class="cheat-item" onclick="sendRawCheat('heart')"><span class="cheat-icon">❤️</span>Kalp Yağmuru</div>
+                <div class="cheat-item" onclick="sendRawCheat('message')"><span class="cheat-icon">💌</span>Sürpriz Mesaj</div>
+                <div class="cheat-item" onclick="sendRawCheat('reaction')"><span class="cheat-icon">😍</span>Emoji Patlaması</div>
+            </div>
+            <button class="btn btn-sm btn-primary" onclick="shareRawRoom()">🔗</button>
+            <button class="btn btn-sm" onclick="goHome()">🚪</button>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Video -->
+        <div class="video-section">
+            <div class="sync-indicator"><div class="sync-dot"></div><span>Raw Video</span></div>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <div class="video-overlay" id="rawVideoOverlay">
+                        <div class="start-screen">
+                            <h2>📁 Video Seç</h2>
+                            <p>Aşağıdaki listeden bir video seç</p>
+                            <p style="margin-top:8px;font-size:12px;color:#666;">Videolar GitHub raw linki olmalı</p>
+                        </div>
+                    </div>
+                    <div id="rawPlayer" class="raw-player-container"></div>
+                </div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="rawProgressFill"></div></div>
+        </div>
+
+        <!-- Chat -->
+        <div class="chat-section">
+            <div class="chat-header"><h3>💬 Sohbet</h3></div>
+            <div class="chat-messages" id="rawChatMessages"></div>
+            <div class="chat-input-area">
+                <button class="emoji-btn" onclick="toggleEmoji()">😊</button>
+                <input type="text" class="chat-input" id="rawChatInput" placeholder="Mesaj yaz..." maxlength="200" onkeypress="handleRawKeyPress(event)" autocomplete="off">
+                <button class="send-btn" onclick="sendRawMessage()">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Raw Grid -->
+    <div class="raw-section">
+        <h3>📁 Video Listesi (10 Slot)</h3>
+        <div class="raw-grid" id="rawGrid"></div>
+    </div>
+
+    <!-- Effects -->
+    <div class="cheat-effect" id="cheatEffect"></div>
+    <div class="cheat-popup" id="cheatPopup">
+        <span class="emoji-big" id="cheatEmoji">❤️</span>
+        <h3 id="cheatTitle">Sürpriz!</h3>
+        <p id="cheatMessage">Mesaj</p>
+        <button class="btn btn-primary" onclick="closeCheatPopup()">Tamam</button>
+    </div>
+    <button class="surprise-btn" onclick="sendRawCheat('heart')">💖</button>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <div class="toast-title" id="toastTitle">Bildirim</div>
+        <div class="toast-msg" id="toastMsg">Mesaj</div>
+    </div>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/anticrack.js"></script>
+    <script src="js/raw-player.js"></script>
+</body>
+</html>
